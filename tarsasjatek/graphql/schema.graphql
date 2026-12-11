@@ -1,0 +1,23 @@
+type Game {
+  id: Int!
+  name: String!
+  category: String!
+  duration_minutes: Int!
+  available: Boolean!
+}
+
+input GameInput {
+  name: String! @rules(apply: ["required", "max:100"])
+  category: String! @rules(apply: ["required", "max:50"])
+  duration_minutes: Int! @rules(apply: ["integer", "min:1"])
+  available: Boolean! = true
+}
+
+type Query {
+  games: [Game!]! @all
+}
+
+type Mutation {
+  createGame(input: GameInput! @spread): Game! @create
+  deleteGame(id: ID!): Boolean! @field(resolver: "App\\GraphQL\\DeleteGame")
+}

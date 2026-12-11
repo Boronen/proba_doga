@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { API_URL } from "../services/GamesServices";
+import { postGame } from "../services/GamesServices";
 import type { GamesType } from "../types/GamesType";
 
 type Props = { onSaved: (game: GamesType) => void };
@@ -24,21 +24,7 @@ export default function GamesForm({ onSaved }: Props) {
     setBusy(true);
 
     try {
-      const res = await fetch(API_URL, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify(payload),
-      });
-
-      if (!res.ok) {
-        const problem = await res.json();
-        throw new Error(problem.message || "Mentési hiba");
-      }
-
-      const game: GamesType = await res.json();
+      const game = await postGame(payload);
       onSaved(game);
       form.reset();
     } catch (err) {

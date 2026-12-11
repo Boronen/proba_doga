@@ -4,7 +4,7 @@ import Game from "./Game";
 import GamesForm from "./GamesForm";
 
 export default function Games() {
-  const { gamesList, load, error, addGame } = useGamesContext();
+  const { gamesList, load, error, addGame, removeGame } = useGamesContext();
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("");
   const [onlyAvailable, setOnlyAvailable] = useState(false);
@@ -59,7 +59,7 @@ export default function Games() {
       </label>
 
       <section>
-        {visible.map(game => <Game key={game.id} elem={game} />)}
+        {visible.map(game => <Game key={game.id} elem={game} onDeleted={removeGame} />)}
         {visible.length === 0 && (
           <p>{gamesList.length === 0 ? "Még nincsenek játékok." : "Nincs találat."}</p>
         )}

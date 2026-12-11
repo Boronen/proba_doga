@@ -5,6 +5,7 @@ import { getGames } from "../services/GamesServices";
 interface GamesContextType{
     gamesList:GamesType[]
     addGame: (game: GamesType) => void
+    removeGame: (id: number) => void
     load:boolean
     error:string|null
 }
@@ -31,8 +32,12 @@ export function GamesProvider({children}:{children:ReactNode}){
         setGamesList(prev => [...prev, game])
     }
 
+    function removeGame(id: number) {
+        setGamesList(prev => prev.filter(game => game.id !== id))
+    }
+
     return (
-        <GamesContext.Provider value={{gamesList,load,error,addGame}}>{children}</GamesContext.Provider>
+        <GamesContext.Provider value={{gamesList,load,error,addGame,removeGame}}>{children}</GamesContext.Provider>
 
     )
 
