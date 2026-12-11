@@ -13,12 +13,13 @@ export default function Games() {
   if (load) return <p>Játékok betöltése...</p>;
   if (error) return <p role="alert">{error}</p>;
 
-  const categories = [...new Set(gamesList.map(game => game.category))];
+  const categories = [...new Set(gamesList.map((game) => game.category))];
   const search = query.trim().toLocaleLowerCase("hu");
-  const visible = gamesList.filter(game =>
-    game.name.toLocaleLowerCase("hu").includes(search) &&
-    (category === "" || game.category === category) &&
-    (!onlyAvailable || game.available)
+  const visible = gamesList.filter(
+    (game) =>
+      game.name.toLocaleLowerCase("hu").includes(search) &&
+      (category === "" || game.category === category) &&
+      (!onlyAvailable || game.available),
   );
 
   if (order === "asc") {
@@ -35,23 +36,42 @@ export default function Games() {
       <h2>Játékok</h2>
       <label>
         Név szerinti keresés
-        <input value={query} onChange={e => setQuery(e.target.value)} />
+        <input
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+        />
       </label>
       <label>
         Kategória
-        <select value={category} onChange={e => setCategory(e.target.value)}>
+        <select
+          value={category}
+          onChange={(e) => setCategory(e.target.value)}
+        >
           <option value="">Összes kategória</option>
-          {categories.map(value => <option key={value} value={value}>{value}</option>)}
+          {categories.map((value) => (
+            <option
+              key={value}
+              value={value}
+            >
+              {value}
+            </option>
+          ))}
         </select>
       </label>
       <label>
-        <input type="checkbox" checked={onlyAvailable}
-          onChange={e => setOnlyAvailable(e.target.checked)} />
+        <input
+          type="checkbox"
+          checked={onlyAvailable}
+          onChange={(e) => setOnlyAvailable(e.target.checked)}
+        />
         Csak kölcsönözhető
       </label>
       <label>
         Játékidő
-        <select value={order} onChange={e => setOrder(e.target.value)}>
+        <select
+          value={order}
+          onChange={(e) => setOrder(e.target.value)}
+        >
           <option value="original">Eredeti sorrend</option>
           <option value="asc">Legrövidebb elöl</option>
           <option value="desc">Leghosszabb elöl</option>
@@ -59,9 +79,19 @@ export default function Games() {
       </label>
 
       <section>
-        {visible.map(game => <Game key={game.id} elem={game} onDeleted={removeGame} />)}
+        {visible.map((game) => (
+          <Game
+            key={game.id}
+            elem={game}
+            onDeleted={removeGame}
+          />
+        ))}
         {visible.length === 0 && (
-          <p>{gamesList.length === 0 ? "Még nincsenek játékok." : "Nincs találat."}</p>
+          <p>
+            {gamesList.length === 0
+              ? "Még nincsenek játékok."
+              : "Nincs találat."}
+          </p>
         )}
       </section>
     </>

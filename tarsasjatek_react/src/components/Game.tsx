@@ -15,7 +15,9 @@ export default function Game({ elem, onDeleted }: Props) {
       await deleteGame(elem.id);
       onDeleted(elem.id);
     } catch (problem) {
-      setError(problem instanceof Error ? problem.message : "Sikertelen törlés.");
+      setError(
+        problem instanceof Error ? problem.message : "Sikertelen törlés.",
+      );
     } finally {
       setBusy(false);
     }
@@ -28,7 +30,13 @@ export default function Game({ elem, onDeleted }: Props) {
         <h2>{elem.name}</h2>
         <p>{elem.duration_minutes} perc</p>
         <p>{elem.available ? "Kölcsönözhető" : "Kikölcsönözve"}</p>
-        <button type="button" disabled={busy} onClick={remove}>Törlés</button>
+        <button
+          type="button"
+          disabled={busy}
+          onClick={remove}
+        >
+          Törlés
+        </button>
         {error && <p role="alert">{error}</p>}
       </div>
     </article>

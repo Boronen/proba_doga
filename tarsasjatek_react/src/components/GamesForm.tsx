@@ -38,7 +38,12 @@ export default function GamesForm({ onSaved }: Props) {
     <form onSubmit={save}>
       <div>
         <label>
-          Cím: <input type="text" name="name" required />
+          Cím:{" "}
+          <input
+            type="text"
+            name="name"
+            required
+          />
         </label>
       </div>
 
@@ -58,7 +63,12 @@ export default function GamesForm({ onSaved }: Props) {
 
       <div>
         <label>
-          Kategória: <input type="text" name="category" required />
+          Kategória:{" "}
+          <input
+            type="text"
+            name="category"
+            required
+          />
         </label>
       </div>
 
@@ -73,11 +83,21 @@ export default function GamesForm({ onSaved }: Props) {
         </label>
       </div>
 
-      <button type="submit" disabled={busy}>
+      <button
+        type="submit"
+        disabled={busy}
+      >
         {busy ? "Mentés..." : "Mentés"}
       </button>
 
-      {error && <p role="alert" style={{ color: "red" }}>{error}</p>}
+      {error && (
+        <p
+          role="alert"
+          style={{ color: "red" }}
+        >
+          {error}
+        </p>
+      )}
     </form>
   );
 }
